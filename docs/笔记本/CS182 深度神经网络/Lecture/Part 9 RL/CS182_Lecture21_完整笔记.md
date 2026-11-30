@@ -1480,7 +1480,7 @@ KL 散度非负，且为 0 当且仅当两个分布相同。简单证明：利�
 老师第 7 页的目标是
 
 $$
-\boxed{\max_{\pi_\theta}\ \mathbb E_x\left[\mathbb E_{y\sim\pi_\theta(\cdot\mid x)}r_\phi(x,y)-\beta D_{\mathrm{KL}}(\pi_\theta(\cdot\mid x)\|\pi_{\mathrm{ref}}(\cdot\mid x))\right].}
+\boxed{\max_{\pi_\theta}\ \mathbb E_x\left[\mathbb E_{y\sim\pi_\theta(\cdot\mid x)}[r_\phi(x,y)]-\beta D_{\mathrm{KL}}(\pi_\theta(\cdot\mid x)\|\pi_{\mathrm{ref}}(\cdot\mid x))\right].}
 $$
 
 $\beta>0$ 为正则化系数，越大越重视保持参考行为。当前 Policy 生成回答 → 固定 Reward Model 给分 → 当前模型与固定 Reference Policy 计算/估计 KL → 结合奖励和惩罚构造 RL 目标 → 更新当前模型 $\theta$。**RL 训练的是语言模型，不是奖励模型。** 经典方案可使用 PPO（Proximal Policy Optimization，近端策略优化），其细节不在本页 Notes 中。
