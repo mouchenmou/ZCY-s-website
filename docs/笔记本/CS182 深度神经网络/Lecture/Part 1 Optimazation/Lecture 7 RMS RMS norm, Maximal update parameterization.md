@@ -352,7 +352,8 @@ Sign SGD 的特点是：
 
 > 不看 gradient magnitude，只看正负号。
 
-
+!!! warning "SignSGD 和 Muon 的区别"
+    SignSGD 是在 $L_\infty$ 下求出来的，Muon 是在 $L_2$ 下求出来的。它们二者都能够忽略不同 $\sigma$ 大小不同带来的影响
 ## 2.4 $L_2$ Constraint 与 Gradient Descent
 
 现在换成：
@@ -1308,7 +1309,7 @@ UV^\top
 }
 $$
 
-Muon 的核心思想之一就是：
+Muon 就是：
 
 $$
 G=U\Sigma V^\top
@@ -1330,104 +1331,11 @@ $$
 
 ---
 
-# 6. Muon 与 Newton–Schulz
+# 6. Newton–Schulz
 
-## 6.1 Muon 是什么？
 
-**Muon 全称 Momentum Orthogonalized by Newton–Schulz，是一个 optimizer。**
 
-它和 SGD、Adam 属于同一类概念：
-
-> Muon 决定在训练神经网络时，拿到 gradient 以后，应该怎样更新参数。
-
-假设某一层参数矩阵的 gradient 是：
-
-$$
-G=\nabla_WL
-$$
-
-对 $G$ 做 SVD：
-
-$$
-G=U\Sigma V^\top
-$$
-
-其中 $\Sigma$ 中存放 singular values：
-
-$$
-\Sigma=
-\operatorname{diag}(\sigma_1,\sigma_2,\ldots)
-$$
-
-如果直接使用普通 gradient descent，那么 update direction 与：
-
-$$
--U\Sigma V^\top
-$$
-
-成正比。
-
-问题是：
-
-> 如果不同 singular values 差别很大，那么 update 会被最大的 singular directions 强烈支配。
-
-例如：
-
-$$
-\Sigma=
-\begin{bmatrix}
-100&0\\
-0&0.01
-\end{bmatrix}
-$$
-
-那么两个 singular directions 的 scale 相差：
-
-$$
-\frac{100}{0.01}=10000
-$$
-
-倍。
-
-Muon 的核心思想之一就是：
-
-> **尽量把 gradient matrix 的不同 singular directions 拉到更接近的 scale。**
-
-也就是希望：
-
-$$
-G
-=
-U\Sigma V^\top
-$$
-
-变成接近：
-
-$$
-UV^\top
-$$
-
-因为：
-
-$$
-UV^\top
-=
-UIV^\top
-$$
-
-相当于：
-
-$$
-\Sigma\rightarrow I
-$$
-
-也就是让非零 singular values 尽量靠近 1。
-
-所以可以暂时把 Muon 理解成：
-
-> **Muon 是一个 optimizer，它会对 gradient matrix 做近似 orthogonalization / singular-value flattening，使不同 singular directions 的 update 更均衡。**
-
-## 6.2 Newton–Schulz 是什么？
+## 6.1 Newton–Schulz 是什么？
 
 **Newton–Schulz 的作用是**帮助 Muon 在不显式做完整 SVD 的情况下，近似得到 $UV^\top$。**
 
@@ -1474,7 +1382,7 @@ $$
 这就是 Newton–Schulz 出现的原因。
 
 
-## 6.3 Newton–Schulz 如何把 Singular Values 推向 1？
+## 6.2 Newton–Schulz 如何把 Singular Values 推向 1？
 
 老师使用的简化 polynomial 是：
 
@@ -1508,7 +1416,7 @@ G_{k+1}
 }
 $$
 
-### 6.3.1 为什么这个操作会修改 Singular Values？
+### 6.2.1 为什么这个操作会修改 Singular Values？
 
 假设：
 
@@ -1598,7 +1506,7 @@ $$
 
 ---
 
-### 6.4.2 为什么 Singular Values 会向 1 靠近？
+### 6.2.2 为什么 Singular Values 会向 1 靠近？
 
 对于：
 
@@ -1624,7 +1532,7 @@ $$
 
 ![](附件/Pasted%20image%2020260929175808.png)
 
-## 6.5 为什么 Newton–Schulz 之前必须 Normalize？
+## 6.3 为什么 Newton–Schulz 之前必须 Normalize？
 
 Newton–Schulz 并不是对任意大的 singular value 都稳定。
 
@@ -1660,7 +1568,7 @@ $$
 
 这就引出了 Frobenius norm。
 
-## 6.6 Frobenius Norm 是什么？
+## 6.4 Frobenius Norm 是什么？
 
 对于矩阵：
 
@@ -1716,7 +1624,7 @@ $$
 > **整个矩阵所有元素的总体 magnitude。**
 
 
-### 6.6.1 为什么 $\|G\|_F=\sqrt{\sum_i\sigma_i^2}$？
+### 6.4.1 为什么 $\|G\|_F=\sqrt{\sum_i\sigma_i^2}$？
 
 这是 Frobenius norm 和 singular values 之间的一个重要性质。
 
@@ -1891,7 +1799,7 @@ $$
 $$
 
 
-### 6.6.2 关键性质：为什么 $\|G\|_2\le\|G\|_F$？
+### 6.4.2 关键性质：为什么 $\|G\|_2\le\|G\|_F$？
 
 我们已经知道：
 
@@ -1948,7 +1856,7 @@ $$
 
 ---
 
-### 6.6.3 为什么 Frobenius Norm 可以用来 Normalize？
+### 6.4.3 为什么 Frobenius Norm 可以用来 Normalize？
 
 Newton–Schulz 希望 singular values 不要太大。
 
@@ -2017,7 +1925,7 @@ $$
 
 ---
 
-### 6.6.4 为什么我们不需要先知道 Singular Values？
+### 6.4.4 为什么我们不需要先知道 Singular Values？
 
 原始 singular values 的确是 matrix 本身的性质，我们不能手动指定。
 

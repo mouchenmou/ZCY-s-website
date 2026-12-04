@@ -4,75 +4,61 @@
     "type": "split",
     "children": [
       {
-        "id": "7ff2ed06f93de99e",
+        "id": "1145c31a26ee83ae",
         "type": "tabs",
         "children": [
           {
-            "id": "c9c410a6715f60a9",
+            "id": "fefd1705a97cdddb",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/重点复习.md",
+                "file": "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "重点复习"
+              "title": "Lecture 7 RMS RMS norm, Maximal update parameterization"
             }
           },
           {
-            "id": "48446aee5c314472",
+            "id": "7ae668d8a1052c96",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "CS188/cheatsheet.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "cheatsheet"
+            }
+          },
+          {
+            "id": "b7059c714c66d5e1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lecture 8 Maximal Update Parameterization"
+            }
+          },
+          {
+            "id": "78955d506215b691",
             "type": "leaf",
             "state": {
               "type": "pdf",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW03/hw03_question.pdf"
+                "file": "CS182 深度神经网络/Homework/HW04/hw04_question.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "hw03_question"
-            }
-          },
-          {
-            "id": "43c9c958254e1d1b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/重点复习.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "重点复习"
-            }
-          },
-          {
-            "id": "ef9ace2eff7d0cf6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/HW02/第1题.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "第1题"
-            }
-          },
-          {
-            "id": "0489805143e4cb3d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/HW02/第2题.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "第2题"
+              "title": "hw04_question"
             }
           }
         ],
@@ -232,25 +218,33 @@
       "claudian:Open Claudian": false
     }
   },
-  "active": "48446aee5c314472",
+  "active": "7ae668d8a1052c96",
   "lastOpenFiles": [
+    "CS188/附件/Pasted image 20261203174013.png",
+    "CS182 深度神经网络/cheat sheet做法/HW04/概念.md",
+    "CS188/cheatsheet.md",
+    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
+    "CS182 深度神经网络/Homework/HW04/hw04_question.pdf",
+    "CS182 深度神经网络/Homework/HW12/hw12_question.pdf",
+    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
+    "CS182 深度神经网络/Homework/HW11/hw11_question.pdf",
+    "CS182 深度神经网络/cheat sheet做法/HW04",
+    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 1 Basic Principles.md",
+    "CS182 深度神经网络/index.md",
+    "CS182 深度神经网络/求导和推导常见的英文.md",
+    "CS182 深度神经网络/cheat sheet做法/HW02/第2题.md",
     "CS182 深度神经网络/cheat sheet做法/HW02/第1题.md",
-    "CS182 深度神经网络/cheat sheet做法/重点复习.md",
     "CS182 深度神经网络/Homework/HW03/hw03_solution.pdf",
+    "CS182 深度神经网络/cheat sheet做法/重点复习.md",
     "CS182 深度神经网络/Homework/HW03/hw03_question.pdf",
     "CS182 深度神经网络/cheat sheet做法/HW03/第1题.md",
     "CS182 深度神经网络/cheat sheet做法/HW03",
     "CS182 深度神经网络/cheat sheet做法/HW00/1.md",
     "CS182 深度神经网络/Homework/HW02/hw02_question.pdf",
     "CS182 深度神经网络/cheat sheet做法/HW02/第3题.md",
-    "CS182 深度神经网络/cheat sheet做法/HW02/第2题.md",
     "CS182 深度神经网络/Homework/HW02/hw02_solution.pdf",
     "CS182 深度神经网络/Homework/HW01/hw01_question.pdf",
-    "CS182 深度神经网络/Homework/HW04/hw04_question.pdf",
-    "CS182 深度神经网络/Homework/HW04/hw04_solution.pdf",
-    "CS182 深度神经网络/Final Exam/final_fa25_question.pdf",
     "CS182 深度神经网络/cheat sheet做法/HW01/第三题.md",
-    "CS182 深度神经网络/cheat sheet做法/HW02",
     "CS182 深度神经网络/cheat sheet做法/HW01/第五题.md",
     "CS182 深度神经网络/cheat sheet做法/HW01/第四题.md",
     "CS182 深度神经网络/Homework/HW01/COMPSCI 182 homework 01.md",
@@ -265,13 +259,6 @@
     "CS182 深度神经网络/cheat sheet做法/HW00/附件/Pasted image 20261201174713.png",
     "CS182 深度神经网络/Homework/HW0/查漏补缺/3. 概率论.md",
     "CS182 深度神经网络/Homework/HW0/查漏补缺/1. SVD.md",
-    "CS182 深度神经网络/Homework/HW08/查漏补缺2 symmetric matrix的特征向量.md",
-    "CS182 深度神经网络/Homework/HW08/pytorch.md",
-    "CS182 深度神经网络/Homework/HW08/查漏补缺1 三种常见的loss.md",
-    "Robotics Research/机器人运动学/2. 两种旋转方法.md",
-    "Robotics Research/2. Cross Embodiment/1. UMI-on-Air/生词.md",
-    "Robotics Research/2. Cross Embodiment/1. UMI-on-Air/1. Introduction.md",
-    "Robotics Research/机器人运动学/1. 旋转矩阵.md",
     "CS182 深度神经网络/Lecture/Part 9 RL/附件/Lecture21 p09 dpo loss.png",
     "CS182 深度神经网络/Lecture/Part 9 RL/附件/Lecture21 p09 dpo gradient.png",
     "CS182 深度神经网络/Lecture/Part 9 RL/附件/Lecture21 p08 pipeline.png",

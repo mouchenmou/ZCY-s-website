@@ -115,6 +115,9 @@ $$
 
 ## 2. SignSGD / Adam：为什么 learning rate 要按 $1/d_{\mathrm{in}}$ 缩放？
 
+!!! warning "前情提要"
+    上节课只讲了 vector 的 SignSDG，这节课跳到了矩阵的 signSGD。矩阵的 SignSGD 用的也是 $L_{\infty}$，而且这里的 $L_{\infty}$ 是把整个 $\Delta W$ 展开成一个 vector 然后执行 $L_{\infty}$，所以跟 vector 的 $L_{\infty}$ 没有任何区别，就是整个 $\Delta W$ 中最大的元素不能超过 $\eta$
+
 SignSGD（以及把 Adam 简化成 elementwise sign update 的视角）写成：
 
 $$
@@ -146,378 +149,251 @@ $$
 }
 $$
 
-### 2.1 Batch size $=1$ 时为什么 gradient 是 rank 1？
+#### 2.0 记号与推导路线
 
-对一个 linear layer：
+- 这里只考虑 batch size $=1$，也就是只有一个样本。
+- 输入 $x$ 有 $d_{\mathrm{in}}$ 个分量，输出 $y$ 有 $d_{\mathrm{out}}$ 个分量。
+- $W$ 是 $d_{\mathrm{out}}\times d_{\mathrm{in}}$ 的矩阵，$y=Wx$，写成分量是：
 
-$$
-y=Wx.
-$$
+$$y_i=\sum_{j=1}^{d_{\mathrm{in}}}W_{ij}\,x_j$$
 
-单个 sample 的 weight gradient 是：
 
-$$
-\nabla_WL
-=
-\frac{\partial L}{\partial y}x^\top.
+整个推导就是下面这一行：
+
+$$  
+\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}  
+=\eta\,\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}  
+=\eta\sqrt{\frac{d_{\mathrm{in}}}{d_{\mathrm{out}}}}\,\|S\|_2  
+=\eta\sqrt{\frac{d_{\mathrm{in}}}{d_{\mathrm{out}}}}\sqrt{d_{\mathrm{out}}d_{\mathrm{in}}}  
+=\eta\,d_{\mathrm{in}}  
 $$
 
-令：
+- 第一个等号在 2.6 证明。
+- 第二个等号在 2.5 证明。
+- 第三个等号在 2.3 证明。
+- 2.1 和 2.2 是准备工作，用来弄清楚 $S$ 的结构。
 
-$$
-u=\frac{\partial L}{\partial y},
-\qquad
-v=x,
-$$
+#### 2.1 单样本 gradient 的每个元素：为什么是 rank 1
 
-就得到：
+Gradient 矩阵的第 $(i,j)$ 个元素是 $\frac{\partial L}{\partial W_{ij}}$，形状和 $W$ 一样。
 
-$$
-\boxed{
-\nabla_WL=uv^\top
-}
-$$
+$L$ 只通过 $y_1,\dots,y_{d_{\mathrm{out}}}$ 依赖 $W$，所以用链式法则：
 
-它是一个 outer product，所以 rank 最多为 1；非零时 rank 就是 1。
+$$  
+\frac{\partial L}{\partial W_{ij}}  
+=\sum_{k=1}^{d_{\mathrm{out}}}\frac{\partial L}{\partial y_k}\cdot\frac{\partial y_k}{\partial W_{ij}}  
+$$
 
-这里要特别注意：
+因为 $y_k=\sum_m W_{km}x_m$ 里只出现 $W$ 第 $k$ 行的元素，所以：
 
-> batch size $=1$ 并不是因为 gradient matrix 只有一行，所以 rank $\le1$。
->
-> gradient matrix 仍然可以是 $d_{\mathrm{out}}\times d_{\mathrm{in}}$；rank 1 来自 **单样本 gradient 的 outer-product 结构**。
+- 如果 $k\neq i$，$y_k$ 里没有 $W_{ij}$，导数是 $0$。
+- 如果 $k=i$，$y_i$ 里含 $W_{ij}$ 的那一项是 $W_{ij}x_j$，导数是 $x_j$。
 
-### 2.2 和 SVD 的关系：为什么可以写成 $\sigma uv^\top$？
+求和里只剩 $k=i$ 这一项：
 
-任意 matrix 都可以写 SVD：
+$$\frac{\partial L}{\partial W_{ij}}=\frac{\partial L}{\partial y_i}\cdot x_j$$
 
-$$
-\nabla_WL=U\Sigma V^\top.
-$$
+令 $u_i=\frac{\partial L}{\partial y_i}$，$v_j=x_j$，得到：
 
-如果 rank $=1$，只有一个非零 singular value，因此 reduced SVD 可以写成：
+$$\boxed{(\nabla_WL)_{ij}=u_i\,v_j}$$
 
-$$
-U\in\mathbb R^{d_{\mathrm{out}}\times1},
-$$
+把整个矩阵写出来：
 
-$$
-\Sigma=[\sigma]\in\mathbb R^{1\times1},
+$$  
+\nabla_WL=  
+\begin{pmatrix}  
+u_1v_1&u_1v_2&\cdots&u_1v_{d_{\mathrm{in}}}\\  
+u_2v_1&u_2v_2&\cdots&u_2v_{d_{\mathrm{in}}}\\  
+\vdots&\vdots&&\vdots\\  
+u_{d_{\mathrm{out}}}v_1&u_{d_{\mathrm{out}}}v_2&\cdots&u_{d_{\mathrm{out}}}v_{d_{\mathrm{in}}}  
+\end{pmatrix}  
+=uv^\top  
 $$
 
-$$
-V\in\mathbb R^{d_{\mathrm{in}}\times1},
-\qquad
-V^\top\in\mathbb R^{1\times d_{\mathrm{in}}}.
-$$
+这种"一列乘一行"叫 outer product（外积）。
 
-于是：
+第 $i$ 行等于 $u_i$ 乘以同一行 $(v_1,\dots,v_{d_{\mathrm{in}}})$，所以每一行都是同一行的倍数，这就是 rank $=1$。
 
-$$
-\nabla_WL
-=
-\sigma uv^\top.
-$$
+注意：rank 1 不是因为矩阵只有一行。矩阵仍然是 $d_{\mathrm{out}}\times d_{\mathrm{in}}$，rank 1 来自单样本 gradient 的 outer product 结构。
 
-如果把 scalar $\sigma$ 吸收到 $u$ 或 $v$ 中，也可以简写成：
+#### 2.2 取 sign 之后，$S$ 仍然是 outer product
 
-$$
-\nabla_WL=uv^\top.
-$$
+对每个元素取 sign：
 
-### 2.3 为什么取 elementwise sign 以后，$S$ 仍然 rank 1？
+$$S_{ij}=\operatorname{sign}(u_iv_j)$$
 
-不能因为“$S$ 和 gradient 的 nonzero pattern 一样”就断定 rank 一样。一般情况下，elementwise sign 完全可能改变 rank。
+乘积的 sign 等于 sign 的乘积（正正得正，正负得负，负负得正）：
 
-这里之所以仍然 rank 1，需要证明。
+$$S_{ij}=\operatorname{sign}(u_i)\cdot\operatorname{sign}(v_j)$$
 
-从：
+令 $p_i=\operatorname{sign}(u_i)$，$q_j=\operatorname{sign}(v_j)$，得到：
 
-$$
-\nabla_WL=\sigma uv^\top
-$$
+$$\boxed{S_{ij}=p_i\,q_j,\qquad S=pq^\top}$$
 
-出发，第 $(i,j)$ 个元素是：
+所以 $S$ 也是"一列乘一行"，rank 仍然是 1。假设 $u$ 和 $v$ 没有等于 $0$ 的分量，那么 $p$ 和 $q$ 的每个分量都是 $\pm1$。
 
-$$
-(\nabla_WL)_{ij}=\sigma u_i v_j.
-$$
+一般情况下 elementwise sign 可能改变 rank。这里 rank 不变，是因为 gradient 本身是 outer product，上面的推导证明了取 sign 之后还是 outer product。
 
-逐元素取 sign：
+#### 2.3 计算 $\|S\|_2$
 
-$$
-S_{ij}
-=
-\operatorname{sign}(\sigma u_iv_j).
-$$
+Spectral norm 的定义是：
 
-因为 singular value $\sigma>0$，所以：
+$$\|S\|_2=\max_{z\neq0}\frac{\|Sz\|_2}{\|z\|_2}$$
 
-$$
-\operatorname{sign}(\sigma)=1.
-$$
+这里 $z$ 是任意一个 $d_{\mathrm{in}}$ 维向量。用 $z$ 而不用 $x$，是为了不和这一层的输入混淆。
 
-同时：
+**(a) 计算 $Sz$。** 它的第 $i$ 个分量是：
 
-$$
-\operatorname{sign}(ab)
-=
-\operatorname{sign}(a)\operatorname{sign}(b).
-$$
+$$(Sz)_i=\sum_jS_{ij}z_j=\sum_jp_i\,q_j\,z_j=p_i\Big(\sum_jq_jz_j\Big)$$
 
-因此：
+括号里是一个数，并且和 $i$ 无关。令 $c=\sum_jq_jz_j$，则 $(Sz)_i=c\,p_i$，也就是：
 
-$$
-S_{ij}
-=
-\operatorname{sign}(u_i)
-\operatorname{sign}(v_j).
-$$
+$$Sz=c\,p$$
 
-把整个 matrix 写出来：
+无论 $z$ 是什么，$Sz$ 都只是向量 $p$ 乘上一个数。
 
-$$
-\boxed{
-S
-=
-\operatorname{sign}(u)
-\operatorname{sign}(v)^\top
-}
-$$
+**(b) 计算 $Sz$ 的长度。** 向量乘一个数，长度乘这个数的绝对值：
 
-它仍然是一个 outer product，所以：
+$$\|Sz\|_2=|c|\,\|p\|_2$$
 
-$$
-\boxed{
-\operatorname{rank}(S)=1
-}
-$$
+**(c) $|c|$ 最大是多少。** $c=\sum_jq_jz_j$ 是 $q$ 和 $z$ 的点积，点积等于两个长度乘以夹角的余弦：
 
-### 2.4 为什么 rank 1 时 spectral norm = Frobenius norm？
+$$c=\|q\|_2\,\|z\|_2\cos\theta$$
 
-rank $=1$ 表示只有一个非零 singular value $\sigma_1$。
+因为 $|\cos\theta|\le1$，所以：
 
-Spectral norm：
+$$|c|\le\|q\|_2\,\|z\|_2$$
 
-$$
-\|S\|_2=\sigma_1.
-$$
+当 $z$ 和 $q$ 同方向时（比如 $z=q$），等号成立。
 
-Frobenius norm：
+**(d) 代回定义。**
 
+$$  
+\frac{\|Sz\|_2}{\|z\|_2}  
+=\frac{|c|\,\|p\|_2}{\|z\|_2}  
+\le\frac{\|q\|_2\,\|z\|_2\,\|p\|_2}{\|z\|_2}  
+=\|p\|_2\,\|q\|_2  
 $$
-\|S\|_F
-=
-\sqrt{\sigma_1^2+0+0+\cdots}
-=
-\sigma_1.
-$$
 
-所以：
+这个上限在 $z=q$ 时能取到，所以：
 
-$$
-\boxed{
-\|S\|_2=\|S\|_F
-}
-$$
+$$\|S\|_2=\|p\|_2\,\|q\|_2$$
 
-而 $S$ 的 shape 是：
+**(e) 计算 $\|p\|_2$ 和 $\|q\|_2$。** $p$ 有 $d_{\mathrm{out}}$ 个分量，每个是 $\pm1$，平方都是 $1$：
 
-$$
-d_{\mathrm{out}}\times d_{\mathrm{in}},
-$$
+$$\|p\|_2=\sqrt{\sum_{i=1}^{d_{\mathrm{out}}}p_i^2}=\sqrt{d_{\mathrm{out}}}$$
 
-每个非零元素都是 $\pm1$，所以：
+同理 $\|q\|_2=\sqrt{d_{\mathrm{in}}}$。所以：
 
-$$
-\|S\|_F^2
-=
-\sum_{i,j}S_{ij}^2
-=
-d_{\mathrm{out}}d_{\mathrm{in}}.
-$$
+$$\boxed{\|S\|_2=\sqrt{d_{\mathrm{out}}\,d_{\mathrm{in}}}}$$
 
-因此：
+#### 2.4 rank 1 时 spectral norm = Frobenius norm
 
-$$
-\boxed{
-\|S\|_2
-=
-\sqrt{d_{\mathrm{out}}d_{\mathrm{in}}}
-}
+Frobenius norm 是所有元素平方和开根号。对 $S=pq^\top$：
+
+$$  
+\|S\|_F^2  
+=\sum_i\sum_jS_{ij}^2  
+=\sum_i\sum_jp_i^2\,q_j^2  
+=\Big(\sum_ip_i^2\Big)\Big(\sum_jq_j^2\Big)  
+=\|p\|_2^2\,\|q\|_2^2  
 $$
 
-### 2.5 换成 RMS-to-RMS norm
+所以 $\|S\|_F=\|p\|_2\,\|q\|_2$，和 2.3 (d) 得到的 $\|S\|_2$ 相同：
 
-利用：
+$$\boxed{\|S\|_2=\|S\|_F}$$
 
-$$
-\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}
-=
-\sqrt{\frac{d_{\mathrm{in}}}{d_{\mathrm{out}}}}
-\|S\|_2,
-$$
+这对任何"一列乘一行"的矩阵都成立。它提供了一个更快的算法：$S$ 有 $d_{\mathrm{out}}\times d_{\mathrm{in}}$ 个元素，每个平方都是 $1$，所以
 
-得到：
+$$\|S\|_F=\sqrt{d_{\mathrm{out}}\,d_{\mathrm{in}}}$$
 
-$$
-\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}
-=
-\sqrt{\frac{d_{\mathrm{in}}}{d_{\mathrm{out}}}}
-\sqrt{d_{\mathrm{out}}d_{\mathrm{in}}}
-=
-d_{\mathrm{in}}.
-$$
+结果和 2.3 一致。
 
-所以：
+#### 2.5 换成 RMS-to-RMS norm
 
-$$
-\boxed{
-\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}=d_{\mathrm{in}}
-}
-$$
+一个有 $d$ 个分量的向量 $w$，RMS（Root Mean Square，均方根）定义为：
 
-### 2.6 为什么 $\|\Delta W\|=\eta\|S\|$？
+$$\|w\|_{\mathrm{RMS}}=\sqrt{\frac1d\sum_{i=1}^dw_i^2}=\frac{1}{\sqrt d}\,\|w\|_2$$
 
-这里用的是 norm 的 homogeneous property：
+RMS-to-RMS norm 的定义和 spectral norm 形式相同，只是把长度换成 RMS：
 
-$$
-\boxed{
-\|cA\|=|c|\|A\|
-}
-$$
+$$\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}=\max_{z\neq0}\frac{\|Sz\|_{\mathrm{RMS}}}{\|z\|_{\mathrm{RMS}}}$$
 
-其中：
+分子分母的向量维数不同：
 
-- $c$ 是 scalar；
-- $A$ 是 vector 或 matrix；
-- 左右两边必须使用同一种 norm。
+- $z$ 有 $d_{\mathrm{in}}$ 个分量，所以 $\|z\|_{\mathrm{RMS}}=\dfrac{\|z\|_2}{\sqrt{d_{\mathrm{in}}}}$
+- $Sz$ 有 $d_{\mathrm{out}}$ 个分量，所以 $\|Sz\|_{\mathrm{RMS}}=\dfrac{\|Sz\|_2}{\sqrt{d_{\mathrm{out}}}}$
 
-在这里：
+代入：
 
+$$  
+\frac{\|Sz\|_{\mathrm{RMS}}}{\|z\|_{\mathrm{RMS}}}  
+=\frac{\|Sz\|_2/\sqrt{d_{\mathrm{out}}}}{\|z\|_2/\sqrt{d_{\mathrm{in}}}}  
+=\sqrt{\frac{d_{\mathrm{in}}}{d_{\mathrm{out}}}}\cdot\frac{\|Sz\|_2}{\|z\|_2}  
 $$
-c=-\eta,
-\qquad
-A=S.
-$$
 
-因此更完整地写：
+前面的系数和 $z$ 无关，可以提到 $\max$ 外面，剩下的正好是 $\|S\|_2$ 的定义：
 
-$$
-\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}
-=
-\|-\eta S\|_{\mathrm{RMS}\to\mathrm{RMS}}
-$$
+$$\boxed{\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}=\sqrt{\frac{d_{\mathrm{in}}}{d_{\mathrm{out}}}}\,\|S\|_2}$$
 
-$$
-=
-|{-\eta}|\,
-\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}
-$$
+代入 $\|S\|_2=\sqrt{d_{\mathrm{out}}\,d_{\mathrm{in}}}$：
 
-learning rate $\eta>0$，所以：
+$$  
+\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}  
+=\sqrt{\frac{d_{\mathrm{in}}}{d_{\mathrm{out}}}}\cdot\sqrt{d_{\mathrm{out}}\,d_{\mathrm{in}}}  
+=\sqrt{\frac{d_{\mathrm{in}}\cdot d_{\mathrm{out}}\cdot d_{\mathrm{in}}}{d_{\mathrm{out}}}}  
+=\sqrt{d_{\mathrm{in}}^2}  
+$$ $$\boxed{\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}=d_{\mathrm{in}}}$$
 
-$$
-\boxed{
-\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}
-=
-\eta d_{\mathrm{in}}
-}
-$$
+#### 2.6 乘上 $\eta$
 
-这就是整个推导最重要的结果。
+因为 $\Delta W=-\eta S$，所以对任意 $z$ 有 $\Delta W\,z=-\eta\,(Sz)$。
 
-它说明：
+一个向量 $w$ 乘上 $-\eta$ 之后，RMS 变成（用到 $\eta>0$）：
 
-> 即使 raw learning rate $\eta$ 完全不变，只要 $d_{\mathrm{in}}$ 改变，update 的有效 RMS-to-RMS 大小也会改变。
+$$\|-\eta\,w\|_{\mathrm{RMS}}=\sqrt{\frac1d\sum_i\eta^2w_i^2}=\eta\,\|w\|_{\mathrm{RMS}}$$
 
-如果希望：
+所以对每个 $z$，比值都乘了 $\eta$，最大值也乘 $\eta$：
 
-$$
-\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}
-\le \gamma,
+$$  
+\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}  
+=\max_{z\neq0}\frac{\|-\eta\,Sz\|_{\mathrm{RMS}}}{\|z\|_{\mathrm{RMS}}}  
+=\eta\max_{z\neq0}\frac{\|Sz\|_{\mathrm{RMS}}}{\|z\|_{\mathrm{RMS}}}  
+=\eta\,\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}  
 $$
 
-就需要：
+这就是 norm 的 homogeneous property：$\|cA\|=|c|\,\|A\|$。代入 2.5 的结果：
 
-$$
-\eta d_{\mathrm{in}}
-\le \gamma.
-$$
+$$\boxed{\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}=\eta\,d_{\mathrm{in}}}$$
 
-所以：
+这是整个推导最重要的结果：即使 $\eta$ 完全不变，只要 $d_{\mathrm{in}}$ 改变，更新的实际大小也会改变。
 
-$$
-\boxed{
-\eta
-\le
-\frac{\gamma}{d_{\mathrm{in}}}
-}
+#### 2.7 结论：$\eta\propto 1/d_{\mathrm{in}}$
+
+要求更新大小不超过 $\gamma$：
+
+$$  
+\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}\le\gamma  
+\quad\Longleftrightarrow\quad  
+\eta\,d_{\mathrm{in}}\le\gamma  
+\quad\Longleftrightarrow\quad  
+\boxed{\eta\le\frac{\gamma}{d_{\mathrm{in}}}}  
 $$
 
 从 scaling 角度：
 
-$$
-\boxed{
-\eta\propto\frac1{d_{\mathrm{in}}}
-}
-$$
+$$\boxed{\eta\propto\frac{1}{d_{\mathrm{in}}}}$$
 
-这就是 Lecture 8 用 SignSGD / Adam 举例说明的 $\mu$P essence。
+使用时注意三点：
 
-### 2.7 Batch size 增大时的 caveat
+- $d_{\mathrm{in}}$ 由网络结构决定，训练中不变。所以 $\frac{\gamma}{d_{\mathrm{in}}}$ 是训练开始前就定好的固定值，从第一步起每一步都用它：
 
-batch size 增大后，gradient 不再一定 rank 1。
+$$W_{t+1}=W_t-\frac{\gamma}{d_{\mathrm{in}}}\,\operatorname{sign}(\nabla_WL)$$
 
-这时 Frobenius norm 一般只给 spectral norm 一个 upper bound：
+- 每一层的 $d_{\mathrm{in}}$ 不同，所以每一层的 learning rate 不同。$\gamma$ 对所有层相同，是真正要调的超参数。
+- 这样设置之后，每一层每一步的实际更新大小都是 $\frac{\gamma}{d_{\mathrm{in}}}\cdot d_{\mathrm{in}}=\gamma$，和层的宽度无关。
 
-$$
-\|G\|_2\le\|G\|_F.
-$$
-
-所以用 Frobenius norm 推出来的 learning-rate bound 会更 conservative。
-
-### 2.8 这一段要掌握到什么程度？
-
-必须会重建的逻辑链：
-
-$$
-\Delta W=-\eta S
-$$
-
-$$
-S\text{ rank 1}
-\Rightarrow
-\|S\|_2=\|S\|_F
-$$
-
-$$
-\Rightarrow
-\|S\|_2=\sqrt{d_{\mathrm{out}}d_{\mathrm{in}}}
-$$
-
-$$
-\Rightarrow
-\|S\|_{\mathrm{RMS}\to\mathrm{RMS}}=d_{\mathrm{in}}
-$$
-
-$$
-\Rightarrow
-\boxed{
-\|\Delta W\|_{\mathrm{RMS}\to\mathrm{RMS}}
-=
-\eta d_{\mathrm{in}}
-}
-$$
-
-$$
-\Rightarrow
-\boxed{
-\eta\propto\frac1{d_{\mathrm{in}}}
-}
-$$
-
-每一个 trace identity 不一定需要死记，但上面这条因果链最好能够自己重新写出来。
-
+这就是用 SignSGD / Adam 举例说明的 $\mu$P essence。
 ---
 
 ## 3. $\mu$P 到底想控制什么？Feature Learning 的两个目标
