@@ -39,12 +39,14 @@
             "id": "00a01bab68e74f79",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW05/hw05_question.pdf"
+                "file": "CS182 深度神经网络/cheat sheet做法/HW05/第5题.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "hw05_question"
+              "icon": "lucide-file",
+              "title": "第5题"
             }
           },
           {
@@ -63,14 +65,12 @@
             "id": "18bb5dad22162959",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/HW05/第3题.md",
-                "mode": "source",
-                "source": false
+                "file": "CS182 深度神经网络/Homework/HW05/hw05_question.pdf"
               },
-              "icon": "lucide-file",
-              "title": "第3题"
+              "icon": "lucide-file-text",
+              "title": "hw05_question"
             }
           },
           {
@@ -261,10 +261,13 @@
   "active": "1b0c70abcf810f65",
   "lastOpenFiles": [
     "CS182 深度神经网络/Homework/HW05/hw05_question.pdf",
+    "CS182 深度神经网络/cheat sheet做法/HW03/第1题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW05/第3题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW05/第5题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW05/附件/Pasted image 20261204124515.png",
+    "CS182 深度神经网络/Homework/HW05/hw05_solution.pdf",
     "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
     "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
-    "CS182 深度神经网络/Homework/HW05/hw05_solution.pdf",
-    "CS182 深度神经网络/cheat sheet做法/HW05/第3题.md",
     "CS182 深度神经网络/Homework/HW05/COMPSCI_182_homework_05.pdf",
     "CS182 深度神经网络/Homework/HW05/cs182(4).pdf",
     "CS182 深度神经网络/cheat sheet做法/HW05/附件/69f3b66be6fb0eee6afc418450afcc7f.jpg",
@@ -286,7 +289,6 @@
     "CS182 深度神经网络/求导和推导常见的英文.md",
     "CS182 深度神经网络/cheat sheet做法/HW02/第2题.md",
     "CS182 深度神经网络/cheat sheet做法/HW02/第1题.md",
-    "CS182 深度神经网络/cheat sheet做法/HW03/第1题.md",
     "CS182 深度神经网络/cheat sheet做法/HW00/1.md",
     "CS182 深度神经网络/cheat sheet做法/HW02/第3题.md",
     "CS182 深度神经网络/cheat sheet做法/HW01/第三题.md",
@@ -297,14 +299,12 @@
     "CS182 深度神经网络/cheat sheet做法/HW00/Least squares.md",
     "CS182 深度神经网络/cheat sheet做法/HW00/先验，似然，后验.md",
     "CS182 深度神经网络/cheat sheet做法/HW00/多维高斯.md",
-    "CS182 深度神经网络/Homework/HW0/COMPSCI 182 homework 0.md",
     "CS182 深度神经网络/cheat sheet做法/HW00/附件/Pasted image 20261201174951.png",
     "CS182 深度神经网络/cheat sheet做法/HW00/附件/Pasted image 20261201174924.png",
     "CS182 深度神经网络/cheat sheet做法/HW00/附件/Pasted image 20261201174713.png",
     "CS182 深度神经网络/Lecture/Part 9 RL/附件/Lecture21 p09 dpo loss.png",
     "CS182 深度神经网络/Lecture/Part 9 RL/附件/Lecture21 p09 dpo gradient.png",
     "CS182 深度神经网络/Lecture/Part 9 RL/附件/Lecture21 p08 pipeline.png",
-    "CS182 深度神经网络/Lecture/Part 9 RL/附件/Lecture21 p08 degeneration.png",
     "CS182 深度神经网络/Lecture/未命名.canvas"
   ]
 }
