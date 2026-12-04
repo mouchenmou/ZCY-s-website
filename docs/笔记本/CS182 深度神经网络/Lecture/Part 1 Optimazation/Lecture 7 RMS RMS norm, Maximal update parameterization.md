@@ -1074,33 +1074,64 @@ $$
 }
 $$
 
-经典 Xavier 还会同时兼顾 backward flow，因此常见形式是：
+!!! warning "hw05 很好的思考问题"
 
-$$
-\operatorname{Var}(W_{ji})
-=
-\frac{2}{d_{\text{in}}+d_{\text{out}}}
-$$
+    **题目：** CS182 hw05 Q3(f)/(g)，intermediate backpropagated gradients 的 scale
 
-因此：
+    **前情提要**
 
-$$
-\operatorname{Std}(W_{ji})
-=
-\sqrt{
-\frac{2}{d_{\text{in}}+d_{\text{out}}}
-}
-$$
+    参数用 fp8 存，所以权重从 $\mathcal{N}(0, 1)$ 初始化（unit scale），不用 Xavier initialization。为了不让 forward pass 的 activations 爆炸，每层外面乘一个常数（$W_n$ 是 $d_{\text{out}} \times d_{\text{in}}$，没有 activation function）：
 
-## 4.2 为什么 Xavier 会引出 RMS Norm？
+    $$
+    x_{n+1} = c_n W_n x_n, \qquad c_n = \frac{1}{\sqrt{d_{\text{in}}}}
+    $$
 
-Xavier 想维持的不是整个向量的总长度，而是：
+    Backward pass 有两个公式，第一个把梯度往前一层传，第二个算这层权重的梯度，两个对 $\nabla_{x_{n+1}} L$ 都是线性的：
 
-> 每个 activation 的典型 magnitude。
+    $$
+    \nabla_{x_n} L = c_n W_n^T \, \nabla_{x_{n+1}} L \qquad\qquad \nabla_{W_n} L = c_n \left( \nabla_{x_{n+1}} L \right) x_n^T
+    $$
 
-普通 $L_2$ norm 会随着维度增加而自然变大。
+    $c_n$ 修好了 forward pass，但没修好 backward pass。题目假设 $W_n$ 是 rank-1、每个元素大小为 1，此时：
 
-因此定义 RMS norm：
+    $$
+    \lVert W_n^T \rVert_2 = \lVert W_n \rVert_F = \sqrt{d_{\text{in}} \, d_{\text{out}}} \quad\Longrightarrow\quad \lVert c_n W_n^T \rVert_2 = \frac{1}{\sqrt{d_{\text{in}}}} \cdot \sqrt{d_{\text{in}} \, d_{\text{out}}} = \sqrt{d_{\text{out}}}
+    $$
+
+    所以梯度每往回传一层，长度最多放大 $\sqrt{d_{\text{out}}}$ 倍，会 explode。注意这里用 spectral norm 衡量，放大的是梯度的 L2 长度，不是 RMS norm。
+
+    **我原来的漏洞**
+
+    只关注梯度有没有 explode，没想过在反向传播中途乘上 factor 会不会影响结果；知道要考虑之后，又以为所有 optimizer 都会受影响。实际上只有普通 SGD 受影响。
+
+    **"scale can be ignored" 的意思**
+
+    不是说大小不会变，而是说**大小变了也不影响最终的 $\Delta W$**。
+
+    - (f) 问：改大小有没有关系？没关系，只要网络不分叉（does not branch）。
+    - (g) 问：大小实际怎么变、乘什么修？每层放大 $\sqrt{d_{\text{out}}}$ 倍，乘 $\dfrac{1}{\sqrt{d_{\text{out}}}}$，使 $\lVert c_n W_n^T \rVert_2$ 变回 1。
+
+    **各个 optimizer 的情况**
+
+    中途乘了 factor，这层的权重梯度从 $G$ 变成 $kG$（$k > 0$）：
+
+    | optimizer | 为什么 $k$ 消失或不消失 | 更新 | 要不要除回去 |
+    |---|---|---|---|
+    | SignGD | $\operatorname{sign}(kG) = \operatorname{sign}(G)$ | 不变 | 不用 |
+    | Adam | $\dfrac{km}{k\sqrt{v}} = \dfrac{m}{\sqrt{v}}$ | 不变 | 不用 |
+    | Muon | $kG = U(k\Sigma)V^T$，$\Sigma$ 被扔掉 | 不变 | 不用 |
+    | 普通 SGD | $\Delta W = -\alpha \cdot kG$ | $k$ 倍 | 要，每层除以自己的 $k_n$ |
+
+    **补充**
+
+    - 既然不影响还要乘 factor，是出于**数值上**的原因：$d_{\text{out}} = 1024$ 时每层放大 32 倍，fp16（最大约 65504）大约 4 层就 overflow。
+    - factor 只乘在 backward pass 上，forward pass 的输出不变。
+    - 分叉为什么不行：两条分支的梯度要相加，$k \, g_a + g_b$ 不是 $g_a + g_b$ 的倍数，方向变了。
+## 4.2 RMS Norm？
+
+
+
+RMS norm：
 
 $$
 \boxed{
