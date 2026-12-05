@@ -8,84 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "fefd1705a97cdddb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lecture 7 RMS RMS norm, Maximal update parameterization"
-            }
-          },
-          {
-            "id": "ba9d428b7292a7dc",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "CS182 深度神经网络/Homework/HW08/hw08_solution.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "hw08_solution"
-            }
-          },
-          {
-            "id": "b4189362387f2999",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "第2题"
-            }
-          },
-          {
-            "id": "c1bd58d684612274",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "第2题"
-            }
-          },
-          {
-            "id": "56a32657d4fc0bbf",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "CS182 深度神经网络/Homework/HW10/hw10_solution.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "hw10_solution"
-            }
-          },
-          {
-            "id": "0bdadb8e87e15aa5",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "CS182 深度神经网络/Homework/HW10/hw10_question.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "hw10_question"
-            }
-          },
-          {
             "id": "dcd7388f1d61c900",
             "type": "leaf",
             "state": {
@@ -96,9 +18,21 @@
               "icon": "lucide-file-text",
               "title": "hw10_question"
             }
+          },
+          {
+            "id": "cb45159880f3a65b",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "CS182 深度神经网络/Homework/HW11/hw11_question.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "hw11_question"
+            }
           }
         ],
-        "currentTab": 6
+        "currentTab": 1
       },
       {
         "id": "531e465f5e973350",
@@ -110,10 +44,10 @@
             "state": {
               "type": "pdf",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW10/hw10_solution.pdf"
+                "file": "CS182 深度神经网络/Homework/HW11/hw11_question.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "hw10_solution"
+              "title": "hw11_question"
             }
           },
           {
@@ -286,22 +220,23 @@
       "claudian:Open Claudian": false
     }
   },
-  "active": "b3e32ed779256813",
+  "active": "cb45159880f3a65b",
   "lastOpenFiles": [
     "CS182 深度神经网络/Homework/HW10/hw10_question.pdf",
-    "CS182 深度神经网络/cheat sheet做法/HW10/未命名.md",
     "CS182 深度神经网络/Homework/HW10/hw10_solution.pdf",
+    "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
+    "CS182 深度神经网络/Homework/HW08/hw08_solution.pdf",
+    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
+    "CS182 深度神经网络/Homework/HW11/hw11_question.pdf",
+    "CS182 深度神经网络/cheat sheet做法/HW10/未命名.md",
     "CS182 深度神经网络/cheat sheet做法/HW10",
     "CS182 深度神经网络/Homework/HW09/hw09_question.pdf",
     "CS182 深度神经网络/Homework/HW08/cs182hw08.pdf",
-    "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
     "CS182 深度神经网络/cheat sheet做法/HW08/附件/Pasted image 20261204223019.png",
     "CS182 深度神经网络/cheat sheet做法/HW08/附件",
     "CS182 深度神经网络/Homework/HW08/查漏补缺1 三种常见的loss.md",
     "CS182 深度神经网络/Homework/HW08/hw08_question.pdf",
-    "CS182 深度神经网络/Homework/HW08/hw08_solution.pdf",
     "CS182 深度神经网络/Homework/HW07/hw07_question.pdf",
-    "CS182 深度神经网络/Homework/HW12/hw12_question.pdf",
     "CS182 深度神经网络/Lecture/Part 4 RNN/RNN.md",
     "CS182 深度神经网络/Homework/HW07/code/outputs/q_rnn_last_name/fig03_cell38.png",
     "CS182 深度神经网络/Homework/HW07/code/outputs/q_rnn_last_name/fig02_cell37.png",
@@ -314,7 +249,6 @@
     "CS182 深度神经网络/Homework/HW07/code/outputs/q_rnn_and_grad/fig16_cell35.png",
     "CS182 深度神经网络/Homework/HW08/查漏补缺2.md",
     "CS182 深度神经网络/Homework/HW10/PyTorch_HW10第6题.md",
-    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
     "CS182 深度神经网络/cheat sheet做法/HW06/第3题.md",
     "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
     "CS182 深度神经网络/cheat sheet做法/HW06/第2题.md",
