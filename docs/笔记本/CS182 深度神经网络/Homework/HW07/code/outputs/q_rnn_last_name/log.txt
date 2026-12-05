@@ -1,0 +1,84 @@
+
+----- cell 13 -----
+The normalized form of Ślusàrski is Slusarski
+
+----- cell 14 -----
+['Abandonato', 'Abatangelo', 'Abatantuono', 'Abate', 'Abategiovanni']
+
+----- cell 15 -----
+"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ .,;'"
+
+----- cell 22 -----
+16059
+
+----- cell 23 -----
+(array([51,  0, 18,  4,  3,  0, 19,  4, 11,  4, 21, 57, 57, 57, 57, 57, 57,
+       57, 57]), 6, 10)
+
+----- cell 24 -----
+4015
+
+----- cell 25 -----
+(array([45,  0, 12,  0, 17,  2,  7,  4, 13, 10, 14, 57, 57, 57, 57, 57, 57,
+       57, 57]), 6, 10)
+
+----- cell 29 -----
+(array([[50,  0, 12,  0, 13,  0, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57,
+        57, 57, 57],
+       [50,  0, 12,  8, 11, 14, 21, 57, 57, 57, 57, 57, 57, 57, 57, 57,
+        57, 57, 57],
+       [39, 24,  0,  6, 14, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57,
+        57, 57, 57]]), array([3, 6, 6]), array([5, 6, 4]))
+
+----- cell 31 -----
+You are using cpu for training
+
+----- cell 35 -----
+Epoch: 0  Train Accuracy: 68.7278161778442
+Epoch: 0  Eval Accuracy: 75.56662515566626
+Epoch: 1  Train Accuracy: 76.54897565228221
+Epoch: 1  Eval Accuracy: 78.80448318804483
+Epoch: 2  Train Accuracy: 79.48813749299458
+Epoch: 2  Eval Accuracy: 80.02490660024907
+Epoch: 3  Train Accuracy: 81.01376175353384
+Epoch: 3  Eval Accuracy: 80.72229140722291
+Epoch: 4  Train Accuracy: 82.67015380783361
+Epoch: 4  Eval Accuracy: 81.71855541718556
+Epoch: 5  Train Accuracy: 83.33021981443427
+Epoch: 5  Eval Accuracy: 82.16687422166873
+Epoch: 6  Train Accuracy: 84.4324055047014
+Epoch: 6  Eval Accuracy: 82.46575342465754
+Epoch: 7  Train Accuracy: 84.89320630176225
+Epoch: 7  Eval Accuracy: 81.86799501867995
+Epoch: 8  Train Accuracy: 85.42250451460241
+Epoch: 8  Eval Accuracy: 81.86799501867995
+Epoch: 9  Train Accuracy: 85.94557568964444
+Epoch: 9  Eval Accuracy: 82.68991282689913
+Epoch: 10  Train Accuracy: 86.05766237001059
+Epoch: 10  Eval Accuracy: 82.21668742216688
+Epoch: 11  Train Accuracy: 86.65545799863004
+Epoch: 11  Eval Accuracy: 82.61519302615193
+Epoch: 12  Train Accuracy: 86.97926396413226
+Epoch: 12  Eval Accuracy: 82.61519302615193
+Epoch: 13  Train Accuracy: 87.33420511862508
+Epoch: 13  Eval Accuracy: 81.91780821917808
+Epoch: 14  Train Accuracy: 87.46497291238558
+Epoch: 14  Eval Accuracy: 82.56537982565379
+Epoch: 15  Train Accuracy: 87.65178404632917
+Epoch: 15  Eval Accuracy: 82.71481942714819
+Epoch: 16  Train Accuracy: 88.19353633476555
+Epoch: 16  Eval Accuracy: 83.06351183063512
+Epoch: 17  Train Accuracy: 88.36166635531477
+Epoch: 17  Eval Accuracy: 83.48692403486923
+Epoch: 18  Train Accuracy: 88.25580671274675
+Epoch: 18  Eval Accuracy: 83.43711083437111
+Epoch: 19  Train Accuracy: 88.67301824522075
+Epoch: 19  Eval Accuracy: 83.11332503113324
+
+----- cell 42 -----
+Predicting origin language for name: Zhang
+[51  7  0 13  6 57 57 57 57 57 57 57 57 57 57 57 57 57 57]
+Chinese
+
+----- cell 44 -----
+Saved rnn_log.json. Final eval accuracy: 83.11332503113324
