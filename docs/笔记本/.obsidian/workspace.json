@@ -73,8 +73,7 @@
               "title": "未命名"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -136,8 +135,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "4a872444f960435e",
@@ -231,11 +229,11 @@
       "claudian:Open Claudian": false
     }
   },
-  "active": "010fd892cf3405f6",
+  "active": "58aed73e707659ec",
   "lastOpenFiles": [
+    "CS182 深度神经网络/Homework/HW13/hw13_question.pdf",
     "CS182 深度神经网络/Homework/HW13/hw13_solution.pdf",
     "CS182 深度神经网络/Lecture/Part 10 Model/1. Variational AutoEncoder.md",
-    "CS182 深度神经网络/Homework/HW13/hw13_question.pdf",
     "CS182 深度神经网络/cheat sheet做法/HW13/未命名.md",
     "CS182 深度神经网络/Lecture/Part 9 RL/CS182_Lecture21_完整笔记.md",
     "CS182 深度神经网络/Homework/HW13/gan_samples.png",
