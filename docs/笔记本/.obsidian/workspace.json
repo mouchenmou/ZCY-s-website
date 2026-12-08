@@ -13,10 +13,10 @@
             "state": {
               "type": "pdf",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW12/hw12_solution.pdf"
+                "file": "CS182 深度神经网络/Homework/HW13/hw13_solution.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "hw12_solution"
+              "title": "hw13_solution"
             }
           },
           {
@@ -35,12 +35,14 @@
             "id": "e826983c4577e513",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW13/hw13_solution.pdf"
+                "file": "CS182 深度神经网络/Lecture/Part 10 Model/1. Variational AutoEncoder.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "hw13_solution"
+              "icon": "lucide-file",
+              "title": "1. Variational AutoEncoder"
             }
           },
           {
@@ -56,9 +58,23 @@
               "icon": "lucide-file",
               "title": "CS182_Lecture21_完整笔记"
             }
+          },
+          {
+            "id": "42683549d03564e0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "CS182 深度神经网络/cheat sheet做法/HW13/未命名.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "未命名"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -120,7 +136,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "4a872444f960435e",
@@ -214,37 +231,41 @@
       "claudian:Open Claudian": false
     }
   },
-  "active": "e826983c4577e513",
+  "active": "010fd892cf3405f6",
   "lastOpenFiles": [
-    "CS182 深度神经网络/cheat sheet做法/HW12/未命名.md",
+    "CS182 深度神经网络/Homework/HW13/hw13_solution.pdf",
+    "CS182 深度神经网络/Lecture/Part 10 Model/1. Variational AutoEncoder.md",
     "CS182 深度神经网络/Homework/HW13/hw13_question.pdf",
-    "CS182 深度神经网络/Homework/HW12/hw12_question.pdf",
-    "CS182 深度神经网络/Homework/HW12/hw12_solution.pdf",
+    "CS182 深度神经网络/cheat sheet做法/HW13/未命名.md",
     "CS182 深度神经网络/Lecture/Part 9 RL/CS182_Lecture21_完整笔记.md",
-    "CS182 深度神经网络/Lecture/Part 9 RL/21_fa26.pdf",
-    "CS182 深度神经网络/Homework/HW08/hw08_question.pdf",
-    "CS182 深度神经网络/Homework/HW08/cs182hw08.pdf",
+    "CS182 深度神经网络/Homework/HW13/gan_samples.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_10000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_10000.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_9500.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_9500.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_9000.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_9000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_8500.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_8500.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_8000.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_8000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_7500.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_7500.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_7000.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_7000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_6500.pt",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_6500.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_6000.png",
+    "CS182 深度神经网络/Lecture/Part 10 Model/2. GAN笔记.md",
+    "CS182 深度神经网络/Homework/HW13/code/vae/README.md",
+    "CS182 深度神经网络/cheat sheet做法/HW12/未命名.md",
     "CS182 深度神经网络/Lecture/Part 7 Attention/Attention and Transformer.md",
-    "CS182 深度神经网络/Final Exam/final_fa25_question.pdf",
-    "CS182 深度神经网络/Homework/HW12/cs182hw12.pdf",
-    "CS182 深度神经网络/Homework/HW12/cs182hw12.pdf.crdownload",
     "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
     "CS182 深度神经网络/Lecture/Part 8 Transformer/CS182 Lecture 19 & 20.md",
-    "CS182 深度神经网络/Lecture/Part 8 Transformer/19_fa26.pdf",
     "CS182 深度神经网络/cheat sheet做法/HW11/未命名.md",
-    "CS182 深度神经网络/cheat sheet做法/HW12/附件/Pasted image 20261206011212.png",
     "CS182 深度神经网络/cheat sheet做法/HW06/第2题.md",
     "CS182 深度神经网络/cheat sheet做法/HW10/未命名.md",
     "CS182 深度神经网络/Lecture/Part 8 Transformer/LoRA.md",
-    "CS182 深度神经网络/cheat sheet做法/HW11/附件/Pasted image 20261206003139.png",
-    "CS182 深度神经网络/cheat sheet做法/HW11/附件/Pasted image 20261205230544.png",
-    "CS182 深度神经网络/cheat sheet做法/HW11/附件/Pasted image 20261205212652.png",
-    "CS182 深度神经网络/Homework/HW11/code/outputs/scaling_laws/cell17_fig08.png",
-    "CS182 深度神经网络/Homework/HW11/code/outputs/scaling_laws/cell16_fig07.png",
-    "CS182 深度神经网络/Homework/HW11/code/outputs/scaling_laws/cell14_fig06.png",
-    "CS182 深度神经网络/Homework/HW11/code/outputs/scaling_laws/cell13_fig05.png",
-    "CS182 深度神经网络/Homework/HW11/code/outputs/scaling_laws/cell11_fig04.png",
-    "CS182 深度神经网络/Homework/HW11/code/outputs/scaling_laws/cell09_fig03.png",
     "CS182 深度神经网络/Homework/HW09/code/hardware/README-hardware.md",
     "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
     "CS182 深度神经网络/Homework/HW08/查漏补缺1 三种常见的loss.md",
@@ -257,10 +278,6 @@
     "CS182 深度神经网络/cheat sheet做法/HW05/第3题.md",
     "CS182 深度神经网络/cheat sheet做法/HW03/第1题.md",
     "CS182 深度神经网络/cheat sheet做法/HW04/第2题.md",
-    "CS182 深度神经网络/cheat sheet做法/重点复习.md",
-    "CS182 深度神经网络/cheat sheet做法/HW04/第1题.md",
-    "CS188/cheatsheet.md",
-    "CS182 深度神经网络/cheat sheet做法/HW04/概念.md",
     "CS182 深度神经网络/Lecture/未命名.canvas"
   ]
 }
