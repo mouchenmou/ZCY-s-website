@@ -13,22 +13,24 @@
             "state": {
               "type": "pdf",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW13/hw13_solution.pdf"
+                "file": "CS182 深度神经网络/Homework/HW11/hw11_solution.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "hw13_solution"
+              "title": "hw11_solution"
             }
           },
           {
             "id": "010fd892cf3405f6",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW13/hw13_question.pdf"
+                "file": "CS182 深度神经网络/cheat sheet做法/HW04/概念.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "hw13_question"
+              "icon": "lucide-file",
+              "title": "概念"
             }
           },
           {
@@ -37,12 +39,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/Lecture/Part 10 Model/1. Variational AutoEncoder.md",
+                "file": "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1. Variational AutoEncoder"
+              "title": "Lecture 8 Maximal Update Parameterization"
             }
           },
           {
@@ -51,12 +53,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/Lecture/Part 9 RL/CS182_Lecture21_完整笔记.md",
+                "file": "CS182 深度神经网络/cheat sheet做法/HW12/未命名.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "CS182_Lecture21_完整笔记"
+              "title": "未命名"
             }
           },
           {
@@ -65,15 +67,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/cheat sheet做法/HW13/未命名.md",
+                "file": "CS188/3. RL.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "未命名"
+              "title": "3. RL"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -229,53 +232,54 @@
       "claudian:Open Claudian": false
     }
   },
-  "active": "58aed73e707659ec",
+  "active": "42683549d03564e0",
   "lastOpenFiles": [
-    "CS182 深度神经网络/Homework/HW13/hw13_question.pdf",
-    "CS182 深度神经网络/Homework/HW13/hw13_solution.pdf",
-    "CS182 深度神经网络/Lecture/Part 10 Model/1. Variational AutoEncoder.md",
+    "CS188/4. Probability.md",
+    "CS188/1. Search and CSP.md",
+    "CS188/2. Game Trees and MDP.md",
+    "CS188/3. RL.md",
+    "CS182 深度神经网络/Lecture/Part 10 Generative Model/3. Diffusion Model.md",
+    "CS182 深度神经网络/Lecture/Part 10 Generative Model/2. GAN.md",
     "CS182 深度神经网络/cheat sheet做法/HW13/未命名.md",
-    "CS182 深度神经网络/Lecture/Part 9 RL/CS182_Lecture21_完整笔记.md",
-    "CS182 深度神经网络/Homework/HW13/gan_samples.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_10000.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_10000.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_9500.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_9500.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_9000.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_9000.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_8500.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_8500.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_8000.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_8000.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_7500.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_7500.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_7000.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_7000.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/model_6500.pt",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_6500.png",
-    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_6000.png",
-    "CS182 深度神经网络/Lecture/Part 10 Model/2. GAN笔记.md",
-    "CS182 深度神经网络/Homework/HW13/code/vae/README.md",
+    "CS182 深度神经网络/cheat sheet做法/重点复习.md",
     "CS182 深度神经网络/cheat sheet做法/HW12/未命名.md",
-    "CS182 深度神经网络/Lecture/Part 7 Attention/Attention and Transformer.md",
-    "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
-    "CS182 深度神经网络/Lecture/Part 8 Transformer/CS182 Lecture 19 & 20.md",
+    "CS182 深度神经网络/Lecture/Part 9 RL/CS182_Lecture21_完整笔记.md",
+    "CS182 深度神经网络/Lecture/Part 9 RL/21_fa26.pdf",
+    "CS182 深度神经网络/cheat sheet做法/HW00/Least squares.md",
     "CS182 深度神经网络/cheat sheet做法/HW11/未命名.md",
-    "CS182 深度神经网络/cheat sheet做法/HW06/第2题.md",
     "CS182 深度神经网络/cheat sheet做法/HW10/未命名.md",
-    "CS182 深度神经网络/Lecture/Part 8 Transformer/LoRA.md",
-    "CS182 深度神经网络/Homework/HW09/code/hardware/README-hardware.md",
-    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
-    "CS182 深度神经网络/Homework/HW08/查漏补缺1 三种常见的loss.md",
-    "CS182 深度神经网络/Lecture/Part 4 RNN/RNN.md",
-    "CS182 深度神经网络/Homework/HW08/查漏补缺2.md",
-    "CS182 深度神经网络/Homework/HW10/PyTorch_HW10第6题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
     "CS182 深度神经网络/cheat sheet做法/HW06/第3题.md",
-    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
+    "CS182 深度神经网络/cheat sheet做法/HW06/第2题.md",
     "CS182 深度神经网络/cheat sheet做法/HW05/第5题.md",
     "CS182 深度神经网络/cheat sheet做法/HW05/第3题.md",
-    "CS182 深度神经网络/cheat sheet做法/HW03/第1题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW04/概念.md",
+    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
+    "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md",
+    "CS182 深度神经网络/Homework/HW02/hw02_solution.pdf",
     "CS182 深度神经网络/cheat sheet做法/HW04/第2题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW04/第1题.md",
+    "CS182 深度神经网络/Homework/HW03/cs182.pdf",
+    "CS182 深度神经网络/Homework/HW03/hw03_question.pdf",
+    "CS182 深度神经网络/cheat sheet做法/HW03/第1题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW02/第3题.md",
+    "CS182 深度神经网络/cheat sheet做法/HW02/第1题.md",
+    "CS182 深度神经网络/Homework/HW02/hw02_question.pdf",
+    "CS182 深度神经网络/Homework/HW0/hw00_question.pdf",
+    "CS182 深度神经网络/Homework/HW0/hw00_solution.pdf",
+    "CS182 深度神经网络/Homework/HW11/hw11_question.pdf",
+    "CS182 深度神经网络/Homework/HW11/hw11_solution.pdf",
+    "CS182 深度神经网络/Homework/HW11/cs182hw11.pdf",
+    "CS182 深度神经网络/Homework/HW13/vae_samples_run0.png",
+    "CS182 深度神经网络/Homework/HW13/gan_samples.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_10000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_9500.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_9000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_8500.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_8000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_7500.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_7000.png",
+    "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_6500.png",
     "CS182 深度神经网络/Lecture/未命名.canvas"
   ]
 }
