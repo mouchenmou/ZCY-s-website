@@ -18,8 +18,81 @@
               "icon": "lucide-file-text",
               "title": "dis10_question"
             }
+          },
+          {
+            "id": "2860cf751de5c509",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "CS182 深度神经网络/Discussion/discussion11/dis11_question.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "dis11_question"
+            }
+          },
+          {
+            "id": "942dc9aecff270f2",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "CS182 深度神经网络/Discussion/discussion11/dis11_solution.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "dis11_solution"
+            }
+          },
+          {
+            "id": "e221f4fe1a890e09",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "CS182 深度神经网络/Discussion/discussion13/dis13_question.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "dis13_question"
+            }
+          },
+          {
+            "id": "37eb0ff02de58a61",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "CS182 深度神经网络/Discussion/discussion12/dis12_question.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "dis12_question"
+            }
+          },
+          {
+            "id": "fe92310111f1daec",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "CS182 深度神经网络/Discussion/discussion12/dis12_solution.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "dis12_solution"
+            }
+          },
+          {
+            "id": "ecdd33575616b809",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "CS182 深度神经网络/Discussion/discussion13/dis13_question.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "dis13_question"
+            }
           }
-        ]
+        ],
+        "currentTab": 6
       }
     ],
     "direction": "vertical"
@@ -175,19 +248,19 @@
       "claudian:Open Claudian": false
     }
   },
-  "active": "a0d95d4c7121ffdd",
+  "active": "ecdd33575616b809",
   "lastOpenFiles": [
+    "CS182 深度神经网络/Discussion/discussion12/dis12_solution.pdf",
+    "CS182 深度神经网络/Discussion/discussion12/dis12_question.pdf",
+    "CS182 深度神经网络/Discussion/discussion10/dis10_solution.pdf",
+    "CS182 深度神经网络/Discussion/discussion11/dis11_solution.pdf",
+    "CS182 深度神经网络/Discussion/discussion11/dis11_question.pdf",
+    "CS182 深度神经网络/Discussion/discussion13/dis13_question.pdf",
+    "CS182 深度神经网络/Discussion/discussion10/dis10_question.pdf",
     "CS182 深度神经网络/Discussion/discussion08/dis08_solution.pdf",
     "CS182 深度神经网络/Discussion/discussion07/dis07_question.pdf",
     "CS182 深度神经网络/Discussion/discussion02/dis02_question.pdf",
-    "CS182 深度神经网络/Discussion/discussion10/dis10_question.pdf",
-    "CS182 深度神经网络/Discussion/discussion11/dis11_question.pdf",
     "CS182 深度神经网络/Discussion/discussion09/dis09_solution.pdf",
-    "CS182 深度神经网络/Discussion/discussion09/dis09_question.pdf",
-    "CS182 深度神经网络/Discussion/discussion08/dis08_question.pdf",
-    "CS182 深度神经网络/Discussion/discussion07/dis07_solution.pdf",
-    "CS182 深度神经网络/Discussion/discussion06/dis06_question.pdf",
-    "CS182 深度神经网络/Discussion/discussion06/dis06_solution.pdf",
     "CS182 深度神经网络/cheat sheet做法/HW04/概念.md",
     "CS182 深度神经网络/cheat sheet做法/HW12/未命名.md",
     "CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md",
