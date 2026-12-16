@@ -384,19 +384,34 @@ nav:
       - 笔记本/CS182 深度神经网络/index.md
       - Lecture:
         - Part 1 Optimization:
-          - Lecture 1: 笔记本/CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 1 Basic Principles.md
+          - Lecture 1 Basic Principles: 笔记本/CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 1 Basic Principles.md
           - Lecture 2&3 Optimization: 笔记本/CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 2&3 Optimization.md
-          - Lecture 7 RMS RMS norm, Maximal update parameterization: 笔记本/CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md
+          - Lecture 7 RMSNorm and Maximal Update Parameterization: 笔记本/CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 7 RMS RMS norm, Maximal update parameterization.md
           - Lecture 8 Maximal Update Parameterization: 笔记本/CS182 深度神经网络/Lecture/Part 1 Optimazation/Lecture 8 Maximal Update Parameterization.md
-      - Homework:
-        - HW0:
-          - COMPSCI 182 Homework 0: 笔记本/CS182 深度神经网络/Homework/HW0/COMPSCI 182 homework 0.md
-          - HW0 Question: 笔记本/CS182 深度神经网络/Homework/HW0/hw00_question.pdf
-          - 查漏补缺:
-            - 1. SVD: 笔记本/CS182 深度神经网络/Homework/HW0/查漏补缺/1. SVD.md
-            - 2. 特征值的几何意义: 笔记本/CS182 深度神经网络/Homework/HW0/查漏补缺/2. 特征值的几何意义.md
-            - 3. 概率论: 笔记本/CS182 深度神经网络/Homework/HW0/查漏补缺/3. 概率论.md
-            - 4. 行空间和零空间: 笔记本/CS182 深度神经网络/Homework/HW0/查漏补缺/4. 行空间和零空间.md
+        - Part 2 CNN:
+          - Lecture 9&10 CNN: 笔记本/CS182 深度神经网络/Lecture/Part 2 CNN/Lecture 9&10.md
+          - Lecture 11 ResNets, Normalization & U-Nets: 笔记本/CS182 深度神经网络/Lecture/Part 2 CNN/Lecture 11 ResNets, Normalization & U-Nets.md
+        - Part 3 GNN:
+          - GNN: 笔记本/CS182 深度神经网络/Lecture/Part 3 GNN/GNN.md
+        - Part 4 RNN:
+          - RNN: 笔记本/CS182 深度神经网络/Lecture/Part 4 RNN/RNN.md
+        - Part 5 Self-Supervised Learning:
+          - Self-Supervised Learning: 笔记本/CS182 深度神经网络/Lecture/Part 5 Self-Supervised Learning/CS182_Self_Supervision_FullSVD.md
+        - Part 6 State-based Models:
+          - State Space Models: 笔记本/CS182 深度神经网络/Lecture/Part 6 State based model/State Space Models.md
+        - Part 7 Attention:
+          - Attention and Transformer: 笔记本/CS182 深度神经网络/Lecture/Part 7 Attention/Attention and Transformer.md
+        - Part 8 Transformer:
+          - CS182 Lecture 19 & 20: 笔记本/CS182 深度神经网络/Lecture/Part 8 Transformer/CS182 Lecture 19 & 20.md
+          - LoRA: 笔记本/CS182 深度神经网络/Lecture/Part 8 Transformer/LoRA.md
+        - Part 9 Reinforcement Learning:
+          - Lecture 21 Notes: 笔记本/CS182 深度神经网络/Lecture/Part 9 RL/CS182_Lecture21_完整笔记.md
+        - Part 10 Generative Models:
+          - Variational AutoEncoder: 笔记本/CS182 深度神经网络/Lecture/Part 10 Generative Model/1. Variational AutoEncoder.md
+          - GAN: 笔记本/CS182 深度神经网络/Lecture/Part 10 Generative Model/2. GAN.md
+          - Diffusion Model: 笔记本/CS182 深度神经网络/Lecture/Part 10 Generative Model/3. Diffusion Model.md
+        - Part 11 Distillation:
+          - Lecture 22 Slides: 笔记本/CS182 深度神经网络/Lecture/Part 11 Distillation/22_fa26.pdf
     - cs189 机器学习:
       - 笔记本/CS189 机器学习/index.md
       - Part 1 Introduction:

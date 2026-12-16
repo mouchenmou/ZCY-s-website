@@ -6,7 +6,7 @@
       {
         "id": "1145c31a26ee83ae",
         "type": "tabs",
-        "dimension": 45.47325102880658,
+        "dimension": 51.456310679611654,
         "children": [
           {
             "id": "18a2eedb4ceb110e",
@@ -50,12 +50,14 @@
             "id": "d6af656719581394",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "CS182 深度神经网络/Homework/HW13/hw13_question.pdf"
+                "file": "CS182 深度神经网络/index.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "hw13_question"
+              "icon": "lucide-file",
+              "title": "index"
             }
           }
         ],
@@ -64,7 +66,7 @@
       {
         "id": "f1bdf8645e65a9a3",
         "type": "tabs",
-        "dimension": 54.52674897119342,
+        "dimension": 48.543689320388346,
         "children": [
           {
             "id": "41a99beac75d28e7",
@@ -248,6 +250,9 @@
   },
   "active": "d6af656719581394",
   "lastOpenFiles": [
+    "CS182 深度神经网络/Lecture/Part 10 Generative Model/2. GAN.md",
+    "CS182 深度神经网络/Lecture/Part 10 Generative Models/2. GAN笔记.md",
+    "CS182 深度神经网络/Homework/HW13/hw13_question.pdf",
     "CS182 深度神经网络/Homework/HW13/hw13_solution.pdf",
     "CS182 深度神经网络/Homework/HW13/gan_samples.png",
     "CS182 深度神经网络/Homework/HW04/hw04_solution.pdf",
@@ -261,8 +266,6 @@
     "CS182 深度神经网络/Homework/HW02/COMPSCI 182 homework 02.md",
     "CS182 深度神经网络/Homework/HW08/查漏补缺2.md",
     "CS182 深度神经网络/Homework/HW08/cs182hw08.pdf",
-    "CS182 深度神经网络/Homework/HW10/hw10_question.pdf",
-    "CS182 深度神经网络/Discussion/discussion08/dis08_question.pdf",
     "CS182 深度神经网络/Homework/HW10/HW10 概念.md",
     "CS182 深度神经网络/Homework/HW10/PyTorch_HW10第6题.md",
     "CS182 深度神经网络/Homework/HW10/HW10 英文词汇.md",
@@ -279,7 +282,6 @@
     "CS188/2. Game Trees and MDP.md",
     "CS188/1. Search and CSP.md",
     "CS182 深度神经网络/Lecture/Part 10 Generative Model/3. Diffusion Model.md",
-    "CS182 深度神经网络/Lecture/Part 10 Generative Model/2. GAN.md",
     "CS182 深度神经网络/Lecture/Part 9 RL/CS182_Lecture21_完整笔记.md",
     "CS182 深度神经网络/cheat sheet做法/HW00/Least squares.md",
     "CS182 深度神经网络/cheat sheet做法/HW11/未命名.md",

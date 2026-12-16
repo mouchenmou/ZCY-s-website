@@ -1,8 +1,13 @@
 # CS182 深度神经网络
 
-Berkeley CS182: Deep Neural Networks 是一门专门讲深度学习的课程。相比 CS231n 更偏计算机视觉应用的路线，CS182 更强调深度神经网络背后的数学基础、优化方法、表示学习以及现代架构。
+Berkeley CS182: Deep Neural Networks
 
-我把这门课当作 CS231n 之后继续往深处补的一门课：一方面补线性代数、概率论、优化这些底层工具，另一方面也希望理解 neural networks 为什么能学、怎么训练、以及这些方法如何连接到 robot learning 等更实际的研究问题。
+这门课讲的是深度学习背后的底层数学原理，难度比 cs231n 大了特别多。最开始讲 Optimization，相比 cs231n，cs182还多讲了很多内容，如 Muon, SignSGD。
+
+讲完了Optimization之后讲了 GNN，CNN，RNN，SSM，Transformer，Generative Models，Distillation以及一部分RL，总体来说内容比较丰富。
+
+如果不是打算从事深度学习领域的Research的话不建议学，很多地方不需要理解的那么深也不需要这么折磨自己，学个CS189很够用了。
+
 
 ---
 
@@ -10,23 +15,38 @@ Berkeley CS182: Deep Neural Networks 是一门专门讲深度学习的课程。�
 
 ### Lecture 笔记
 
-- [Lecture 1](Lecutre/Lecture%201.md)
-- [Lecture 2&3 Optimization](Lecutre/Lecture%202%263%20Optimization.md)
+#### Part 1 Optimization
 
-### Homework
+- [Lecture 1 Basic Principles](Lecture/Part%201%20Optimazation/Lecture%201%20Basic%20Principles.md)
+- [Lecture 2&3 Optimization](Lecture/Part%201%20Optimazation/Lecture%202%263%20Optimization.md)
+- [Lecture 7 RMSNorm and Maximal Update Parameterization](Lecture/Part%201%20Optimazation/Lecture%207%20RMS%20RMS%20norm,%20Maximal%20update%20parameterization.md)
+- [Lecture 8 Maximal Update Parameterization](Lecture/Part%201%20Optimazation/Lecture%208%20Maximal%20Update%20Parameterization.md)
 
-#### HW0
+#### Part 2 CNN
 
-- [COMPSCI 182 Homework 0](Homework/HW0/COMPSCI%20182%20homework%200.md)
-- [HW0 Question](Homework/HW0/hw00_question.pdf)
+- [Lecture 9&10 CNN](Lecture/Part%202%20CNN/Lecture%209%2610.md)
+- [Lecture 11 ResNets, Normalization & U-Nets](Lecture/Part%202%20CNN/Lecture%2011%20ResNets,%20Normalization%20%26%20U-Nets.md)
 
-HW0 查漏补缺：
+#### Part 3–9
 
-- [1. SVD](Homework/HW0/查漏补缺/1.%20SVD.md)
-- [2. 特征值的几何意义](Homework/HW0/查漏补缺/2.%20特征值的几何意义.md)
-- [3. 概率论](Homework/HW0/查漏补缺/3.%20概率论.md)
-- [4. 行空间和零空间](Homework/HW0/查漏补缺/4.%20行空间和零空间.md)
+- [GNN](Lecture/Part%203%20GNN/GNN.md)
+- [RNN](Lecture/Part%204%20RNN/RNN.md)
+- [Self-Supervised Learning](Lecture/Part%205%20Self-Supervised%20Learning/CS182_Self_Supervision_FullSVD.md)
+- [State Space Models](Lecture/Part%206%20State%20based%20model/State%20Space%20Models.md)
+- [Attention and Transformer](Lecture/Part%207%20Attention/Attention%20and%20Transformer.md)
+- [CS182 Lecture 19 & 20](Lecture/Part%208%20Transformer/CS182%20Lecture%2019%20%26%2020.md)
+- [LoRA](Lecture/Part%208%20Transformer/LoRA.md)
+- [Lecture 21 Notes](Lecture/Part%209%20RL/CS182_Lecture21_%E5%AE%8C%E6%95%B4%E7%AC%94%E8%AE%B0.md)
 
+#### Part 10 Generative Models
+
+- [Variational AutoEncoder](Lecture/Part%2010%20Generative%20Model/1.%20Variational%20AutoEncoder.md)
+- [GAN](Lecture/Part%2010%20Generative%20Model/2.%20GAN.md)
+- [Diffusion Model](Lecture/Part%2010%20Generative%20Model/3.%20Diffusion%20Model.md)
+
+#### Part 11 Distillation
+
+- [Lecture 22 Slides](Lecture/Part%2011%20Distillation/22_fa26.pdf)
 
 ---
 
