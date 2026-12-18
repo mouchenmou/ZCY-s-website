@@ -50,14 +50,12 @@
             "id": "d6af656719581394",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "CS182 深度神经网络/index.md",
-                "mode": "source",
-                "source": false
+                "file": "Robotics Research/2. Cross Embodiment/2. One hand to rule them all/2602.16712v2.pdf"
               },
-              "icon": "lucide-file",
-              "title": "index"
+              "icon": "lucide-file-text",
+              "title": "2602.16712v2"
             }
           }
         ],
@@ -154,8 +152,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "4a872444f960435e",
@@ -251,6 +248,7 @@
   },
   "active": "d6af656719581394",
   "lastOpenFiles": [
+    "CS182 深度神经网络/index.md",
     "CS182 深度神经网络/Lecture/Part 10 Generative Model/2. GAN.md",
     "CS182 深度神经网络/Lecture/Part 10 Generative Models/2. GAN笔记.md",
     "CS182 深度神经网络/Homework/HW13/hw13_question.pdf",
@@ -288,7 +286,6 @@
     "CS182 深度神经网络/cheat sheet做法/HW11/未命名.md",
     "CS182 深度神经网络/cheat sheet做法/HW10/未命名.md",
     "CS182 深度神经网络/cheat sheet做法/HW08/第2题.md",
-    "CS182 深度神经网络/cheat sheet做法/HW06/第3题.md",
     "CS182 深度神经网络/Homework/HW13/vae_samples_run0.png",
     "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_10000.png",
     "CS182 深度神经网络/Homework/HW13/code/vae/results/gan/generated_gan_9500.png",
